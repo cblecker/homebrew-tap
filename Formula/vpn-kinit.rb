@@ -2,8 +2,8 @@ class VpnKinit < Formula
   desc "Run kinit automatically when the NetBird VPN tunnel comes up"
   homepage "https://github.com/cblecker/vpn-kinit/"
   url "https://github.com/cblecker/vpn-kinit.git",
-      tag:      "v0.3.0",
-      revision: "3f129b0efc14acfb8cfb4c7c6afc75a5dcd419b2"
+      tag:      "v0.4.0",
+      revision: "fadc8438de61302e05a4a3b7f04be6320d9daa36"
   license "MIT"
   head "https://github.com/cblecker/vpn-kinit.git", branch: "main"
 
