@@ -50,7 +50,8 @@ then
 fi
 
 # On failure gh api prints the error body to stdout, so only use output on success
-release_author() {
+release_author()
+{
   local author
   if author=$(gh api "repos/${REPO}/releases/tags/${1}" --jq '.author.login // "unknown"' 2>/dev/null)
   then
