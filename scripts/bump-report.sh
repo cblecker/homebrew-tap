@@ -60,7 +60,10 @@ release_author()
     echo "none"
   fi
 }
+# release_author handles its own failure, so set -e being off inside $() is fine
+# shellcheck disable=SC2311
 OLD_AUTHOR=$(release_author "${OLD_TAG}")
+# shellcheck disable=SC2311
 NEW_AUTHOR=$(release_author "${NEW_TAG}")
 
 echo "## Upstream changes"
