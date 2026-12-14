@@ -22,11 +22,17 @@ class GcpHcpCtl < Formula
       -X #{pkg}.commit=#{Utils.git_short_head}
       -X #{pkg}.date=#{time.iso8601}
     ]
-    system "go", "build", *std_go_args(ldflags:, output: bin/"gcphcpctl"), "./cmd/gcphcpctl"
-    generate_completions_from_executable(bin/"gcphcpctl", "completion")
+    system "go", "build", *std_go_args(ldflags:, output: bin/"osd"), "./cmd/osd"
+    system "go", "build", *std_go_args(ldflags:, output: bin/"osd-ops"), "./cmd/ops"
+    # Kubeconfigs written by older releases exec gcphcpctl until the user re-runs `osd cluster login`
+    bin.install_symlink "osd" => "gcphcpctl"
+    generate_completions_from_executable(bin/"osd", "completion")
+    generate_completions_from_executable(bin/"osd-ops", "completion")
   end
 
   test do
-    assert_match "gcphcpctl #{version}", shell_output("#{bin}/gcphcpctl version")
+    assert_match "osd #{version}", shell_output("#{bin}/osd version")
+    assert_match "osd #{version}", shell_output("#{bin}/gcphcpctl version")
+    assert_match "osd-ops", shell_output("#{bin}/osd-ops --help")
   end
 end
