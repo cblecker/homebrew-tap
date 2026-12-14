@@ -2,8 +2,8 @@ class GcpHcpCtl < Formula
   desc "CLI for managing GCP Hosted Control Plane clusters"
   homepage "https://github.com/openshift-online/gcp-hcp-ctl/"
   url "https://github.com/openshift-online/gcp-hcp-ctl.git",
-      tag:      "v0.0.5",
-      revision: "b92e180d2b5923bf8c184814280c7415ef9a94ac"
+      tag:      "v0.0.12",
+      revision: "c663207970572f44248ac947ac51bff2749ae0d0"
   license "Apache-2.0"
   head "https://github.com/openshift-online/gcp-hcp-ctl.git", branch: "main"
 
