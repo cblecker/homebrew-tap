@@ -26,7 +26,6 @@ class GcpHcpCtl < Formula
     # Kubeconfigs written by older releases exec gcphcpctl until the user re-runs `osd cluster login`
     bin.install_symlink "osd" => "gcphcpctl"
     generate_completions_from_executable(bin/"osd", "completion")
-    generate_completions_from_executable(bin/"osd-ops", "completion")
   end
 
   test do
