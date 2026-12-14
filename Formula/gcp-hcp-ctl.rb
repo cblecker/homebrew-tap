@@ -17,7 +17,6 @@ class GcpHcpCtl < Formula
   def install
     pkg = "github.com/openshift-online/gcp-hcp-ctl/pkg/cli"
     ldflags = %W[
-      -s -w
       -X #{pkg}.version=#{version}
       -X #{pkg}.commit=#{Utils.git_short_head}
       -X #{pkg}.date=#{time.iso8601}
