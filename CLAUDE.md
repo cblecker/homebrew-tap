@@ -27,6 +27,7 @@ This is a Homebrew tap containing utility formulas for various tools and utiliti
 
 ### Key Files
 - `tap_migrations.json`: Maps old formula names to homebrew-core locations
+- `formula_renames.json`: Maps old formula names to their new names within this tap
 - `test_exemptions.jq`: JQ script excluding specific formulas from CI testing
 - `scripts/bump-formula.sh`: Updates formula tag/revision fields for version bumps
 - `scripts/bump-report.sh`: Adds an upstream summary to bump PR bodies (compare link, release publisher, dependency and build file changes)

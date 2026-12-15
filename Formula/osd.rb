@@ -1,4 +1,4 @@
-class GcpHcpCtl < Formula
+class Osd < Formula
   desc "CLI for managing GCP Hosted Control Plane clusters"
   homepage "https://github.com/openshift-online/gcp-hcp-ctl/"
   url "https://github.com/openshift-online/gcp-hcp-ctl.git",
