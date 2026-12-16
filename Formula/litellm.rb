@@ -2,8 +2,8 @@ class Litellm < Formula
   desc "Unified Anthropic/OpenAI-compatible LLM gateway"
   homepage "https://github.com/BerriAI/litellm"
   url "https://github.com/BerriAI/litellm.git",
-      tag:      "v1.111.0",
-      revision: "e3370c9d6152cc4407a55e06c101e3c7dd4168ab"
+      tag:      "v1.114.0",
+      revision: "e21b5480b762fceb9caad1ff14c109a17fc7e1e2"
   license "MIT"
 
   livecheck do
@@ -26,7 +26,7 @@ class Litellm < Formula
     no_binary = []
     if OS.mac?
       ENV["RUSTFLAGS"] = "-C link-arg=-Wl,-headerpad_max_install_names"
-      no_binary = %w[jiter orjson rpds-py tiktoken].flat_map { |pkg| ["--no-binary-package", pkg] }
+      no_binary = %w[jiter meteorjson rpds-py tiktoken].flat_map { |pkg| ["--no-binary-package", pkg] }
     end
 
     # --no-editable, or the install links back into the build directory.
