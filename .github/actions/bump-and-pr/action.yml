@@ -80,3 +80,14 @@ runs:
         PR_NUMBER: ${{ steps.create-pr.outputs.pull-request-number }}
         GH_REPO: ${{ github.repository }}
       run: gh pr merge --auto --squash "$PR_NUMBER" --repo "${GH_REPO}"
+
+    - name: Request Copilot review
+      if: steps.create-pr.outputs.pull-request-number
+      shell: bash
+      env:
+        GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        PR_NUMBER: ${{ steps.create-pr.outputs.pull-request-number }}
+        GH_REPO: ${{ github.repository }}
+      run: |
+        gh api --method POST "repos/${GH_REPO}/pulls/${PR_NUMBER}/copilot-code-review" \
+          || echo "::warning::Copilot review request failed"
