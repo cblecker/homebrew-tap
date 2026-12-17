@@ -76,6 +76,7 @@ jobs:
             Triggered by repository_dispatch from cblecker/claude-completion.
           app-id: ${{ secrets.AUTOMATION_APP_ID }}
           app-private-key: ${{ secrets.AUTOMATION_APP_PRIVATE_KEY }}
+          copilot-review-token: ${{ secrets.COPILOT_REVIEW_TOKEN }}
 
   detect:
     if: github.event_name != 'repository_dispatch'
@@ -188,3 +189,4 @@ jobs:
             Previous version: '${{ matrix.current }}'
           app-id: ${{ secrets.AUTOMATION_APP_ID }}
           app-private-key: ${{ secrets.AUTOMATION_APP_PRIVATE_KEY }}
+          copilot-review-token: ${{ secrets.COPILOT_REVIEW_TOKEN }}

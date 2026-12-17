@@ -23,6 +23,9 @@ inputs:
   app-private-key:
     description: GitHub App private key
     required: true
+  copilot-review-token:
+    description: Token used to request a Copilot review
+    required: true
 
 runs:
   using: composite
@@ -85,7 +88,7 @@ runs:
       if: steps.create-pr.outputs.pull-request-number
       shell: bash
       env:
-        GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        GH_TOKEN: ${{ inputs.copilot-review-token }}
         PR_NUMBER: ${{ steps.create-pr.outputs.pull-request-number }}
         GH_REPO: ${{ github.repository }}
       run: |
