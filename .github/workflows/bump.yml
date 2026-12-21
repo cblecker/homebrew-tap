@@ -97,6 +97,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MIN_RELEASE_AGE_HOURS: 72
+          # Space-separated GitHub owners whose releases skip the cooldown
+          TRUSTED_OWNERS: cblecker openshift-online
         run: |
           echo "Running brew livecheck..."
           LIVECHECK_JSON=$(brew livecheck --tap=cblecker/tap --newer-only --quiet --json | jq -c '.')
@@ -123,10 +125,12 @@ jobs:
               NEW_TAG="${LATEST}"
             fi
 
-            # Hold third-party releases until they are MIN_RELEASE_AGE_HOURS old,
-            # so a compromised release has time to be caught and pulled upstream
+            # Hold releases from owners outside TRUSTED_OWNERS until they are
+            # MIN_RELEASE_AGE_HOURS old, so a compromised release has time to be
+            # caught and pulled upstream
             REPO_URL=$(grep -E '^\s+url\s+"' "Formula/${FORMULA_NAME}.rb" | head -1 | sed -e 's/.*url.*"\(.*\)".*/\1/' -e 's/\.git$//')
-            if [[ "${REPO_URL}" =~ ^https://github\.com/([^/]+/[^/]+)$ && "${REPO_URL}" != https://github.com/cblecker/* ]]; then
+            if [[ "${REPO_URL}" =~ ^https://github\.com/(([^/]+)/[^/]+)$ ]] \
+              && [[ " ${TRUSTED_OWNERS} " != *" ${BASH_REMATCH[2]} "* ]]; then
               OWNER_REPO="${BASH_REMATCH[1]}"
               # On failure gh api prints the error body to stdout, so only trust output on success
               if ! PUBLISHED=$(gh api "repos/${OWNER_REPO}/releases/tags/${NEW_TAG}" --jq '.published_at // empty' 2>/dev/null) \
