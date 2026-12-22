@@ -2,8 +2,8 @@ class OcConsole < Formula
   desc "Oc plugin to open the OpenShift 4 console in your web browser"
   homepage "https://github.com/cblecker/oc-console/"
   url "https://github.com/cblecker/oc-console.git",
-      tag:      "v1.7.0",
-      revision: "7036492ede85fda729f3e747c84bd85bc4723a02"
+      tag:      "v1.8.0",
+      revision: "dbe556402de025ba68437cc6131c4e5c8738e0bc"
   head "https://github.com/cblecker/oc-console.git", branch: "main"
 
   depends_on "go" => :build
