@@ -2,8 +2,8 @@ class ClaudeCompletion < Formula
   desc "Bash completion for Claude Code CLI"
   homepage "https://github.com/cblecker/claude-completion"
   url "https://github.com/cblecker/claude-completion.git",
-      tag:      "v2.1.356",
-      revision: "ee41d9b08522b4b38039f6da5a2dbf3f41de4f68"
+      tag:      "v2.1.357",
+      revision: "d2bef3586e0020e99b4a07fb903b36c7b7ccd013"
   head "https://github.com/cblecker/claude-completion.git", branch: "main"
 
   depends_on "bash-completion@2"
